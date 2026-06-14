@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Media Matcher | Jayde Guest Creative</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --navy: #273744;
+  --teal: #00a09a;
+  --orange: #ef885d;
+  --white: #ffffff;
+  --light-teal: rgba(0,160,154,0.12);
+  --light-teal-border: rgba(0,160,154,0.3);
+  --gradient: linear-gradient(135deg, #273744 0%, #00a09a 100%);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #f5f7f8;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* HEADER */
+.header {
+  width: 100%;
+  background: var(--gradient);
+  padding: 20px 24px;
+  text-align: center;
+}
+
+.logo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-monogram {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  color: white;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.logo-text {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: white;
+  text-transform: uppercase;
+}
+
+.logo-text span {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.85;
+}
+
+/* MAIN CONTAINER */
+.container {
+  width: 100%;
+  max-width: 640px;
+  padding: 32px 20px 60px;
+}
+
+/* SCREEN BASE */
+.screen {
+  display: none;
+  animation: fadeUp 0.4s ease;
+}
+.screen.active { display: block; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* PROGRESS BAR */
+.progress-wrap {
+  margin-bottom: 28px;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.progress-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.progress-count {
+  font-size: 12px;
+  color: #8a9ba8;
+}
+
+.progress-bar-track {
+  height: 4px;
+  background: #dde3e8;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--teal);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+/* QUESTION CARD */
+.question-card {
+  background: white;
+  border-radius: 20px;
+  padding: 36px 32px;
+  box-shadow: 0 4px 24px rgba(39,55,68,0.08);
+  margin-bottom: 20px;
+}
+
+.q-number {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+
+.q-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--navy);
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+
+.q-sub {
+  font-size: 14px;
+  color: #7a8e9c;
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+/* OPTION BUTTONS */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  background: #f8fafb;
+  border: 2px solid #e4eaee;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  width: 100%;
+}
+
+.option-btn:hover {
+  border-color: var(--teal);
+  background: var(--light-teal);
+  transform: translateX(3px);
+}
+
+.option-btn.selected {
+  border-color: var(--teal);
+  background: var(--light-teal);
+}
+
+.option-icon {
+  width: 36px; height: 36px;
+  min-width: 36px;
+  border-radius: 10px;
+  background: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.option-content {}
+
+.option-label {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+
+.option-desc {
+  font-size: 13px;
+  color: #7a8e9c;
+  line-height: 1.4;
+}
+
+/* NAV */
+.nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-back {
+  padding: 14px 20px;
+  border: 2px solid #dde3e8;
+  background: white;
+  color: var(--navy);
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.btn-back:hover { border-color: var(--navy); }
+
+.btn-next {
+  flex: 1;
+  padding: 14px 24px;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+
+.btn-next:hover:not(:disabled) {
+  background: var(--teal);
+  transform: translateY(-1px);
+}
+
+.btn-next:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* WELCOME SCREEN */
+.welcome-card {
+  background: white;
+  border-radius: 20px;
+  padding: 40px 32px;
+  box-shadow: 0 4px 24px rgba(39,55,68,0.08);
+  text-align: center;
+}
+
+.welcome-icon {
+  width: 72px; height: 72px;
+  background: var(--gradient);
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 24px;
+}
+
+.welcome-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  color: var(--navy);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.welcome-sub {
+  font-size: 16px;
+  color: #7a8e9c;
+  line-height: 1.6;
+  margin-bottom: 32px;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.chip-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.chip {
+  padding: 6px 14px;
+  background: var(--light-teal);
+  border: 1px solid var(--light-teal-border);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teal);
+  display: flex; align-items: center; gap: 6px;
+}
+
+.btn-start {
+  width: 100%;
+  padding: 16px 24px;
+  background: var(--gradient);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+
+.btn-start:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,160,154,0.3);
+}
+
+/* RESULT SCREEN */
+.result-header {
+  background: var(--gradient);
+  border-radius: 20px;
+  padding: 32px;
+  text-align: center;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.result-header::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+
+.result-header::after {
+  content: '';
+  position: absolute;
+  bottom: -50px; left: -30px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+
+.result-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+
+.result-platform-emoji {
+  font-size: 52px;
+  margin-bottom: 12px;
+  position: relative; z-index: 1;
+}
+
+.result-platform-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: white;
+  font-weight: 700;
+  margin-bottom: 8px;
+  position: relative; z-index: 1;
+}
+
+.result-tagline {
+  font-size: 15px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.5;
+  position: relative; z-index: 1;
+}
+
+/* RESULT CARDS */
+.result-section {
+  background: white;
+  border-radius: 20px;
+  padding: 28px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 24px rgba(39,55,68,0.07);
+}
+
+.result-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 14px;
+}
+
+.why-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.why-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: #4a5a66;
+  line-height: 1.5;
+}
+
+.why-list li::before {
+  content: '✓';
+  flex-shrink: 0;
+  width: 22px; height: 22px;
+  background: var(--light-teal);
+  border: 1px solid var(--light-teal-border);
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 11px;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 1px;
+}
+
+.tip-box {
+  background: #fff8f5;
+  border: 1px solid rgba(239,136,93,0.25);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.tip-box p {
+  font-size: 14px;
+  color: #5a4035;
+  line-height: 1.6;
+}
+
+.tip-box strong {
+  color: var(--orange);
+}
+
+/* Secondary platform */
+.secondary-platforms {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.secondary-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: #f8fafb;
+  border-radius: 12px;
+  border: 1px solid #e4eaee;
+}
+
+.secondary-emoji {
+  font-size: 24px;
+  width: 44px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.secondary-info {}
+
+.secondary-name {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+
+.secondary-desc {
+  font-size: 12px;
+  color: #8a9ba8;
+  line-height: 1.4;
+}
+
+.btn-restart {
+  width: 100%;
+  padding: 14px;
+  background: white;
+  border: 2px solid var(--navy);
+  color: var(--navy);
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 8px;
+}
+
+.btn-restart:hover {
+  background: var(--navy);
+  color: white;
+}
+
+.jgc-cta {
+  text-align: center;
+  padding: 20px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(39,55,68,0.07);
+}
+
+.jgc-cta p {
+  font-size: 14px;
+  color: #8a9ba8;
+  margin-bottom: 6px;
+}
+
+.jgc-cta strong {
+  font-size: 15px;
+  color: var(--navy);
+}
+
+.jgc-cta a {
+  color: var(--teal);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* mobile tweaks */
+@media (max-width: 480px) {
+  .question-card { padding: 28px 20px; }
+  .welcome-card { padding: 32px 20px; }
+  .q-text { font-size: 19px; }
+  .result-platform-name { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo-pill">
+    <div class="logo-text">Jayde Guest <span>Creative</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- WELCOME -->
+  <div class="screen active" id="screen-welcome">
+    <div class="welcome-card">
+      <div class="welcome-icon">📱</div>
+      <h1 class="welcome-title">Find Your Perfect Social Media Platform</h1>
+      <p class="welcome-sub">Answer 5 quick questions and we'll tell you exactly where to focus your energy online — no guesswork required.</p>
+      <div class="chip-row">
+        <div class="chip">💼 LinkedIn</div>
+        <div class="chip">📘 Facebook</div>
+        <div class="chip">📸 Instagram</div>
+        <div class="chip">🎵 TikTok</div>
+        <div class="chip">▶️ YouTube</div>
+        <div class="chip">𝕏 X (Twitter)</div>
+        <div class="chip">📌 Pinterest</div>
+      </div>
+      <button class="btn-start" onclick="startQuiz()">Find My Platform →</button>
+    </div>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div class="screen" id="screen-quiz">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span class="progress-label" id="progress-label">Question 1</span>
+        <span class="progress-count" id="progress-count">1 of 5</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progress-fill" style="width:20%"></div>
+      </div>
+    </div>
+
+    <div class="question-card" id="question-card">
+      <!-- dynamically rendered -->
+    </div>
+
+    <div class="nav">
+      <button class="btn-back" id="btn-back" onclick="prevQuestion()">← Back</button>
+      <button class="btn-next" id="btn-next" disabled onclick="nextQuestion()">Continue →</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="screen" id="screen-result">
+    <!-- dynamically rendered -->
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  {
+    id: 'business_type',
+    label: 'About your business',
+    text: 'What best describes your business?',
+    sub: 'This helps us match you to the platforms your clients are actually on.',
+    options: [
+      { icon: '🏗️', label: 'Trades or services', desc: 'Builder, electrician, plumber, cleaner, mechanic etc.', value: 'trades' },
+      { icon: '🏥', label: 'Health & wellness', desc: 'Physio, fitness, nutrition, beauty, allied health', value: 'health' },
+      { icon: '🏪', label: 'Retail or hospitality', desc: 'Shop, café, restaurant, accommodation', value: 'retail' },
+      { icon: '💼', label: 'Professional services', desc: 'Accountant, lawyer, consultant, finance, real estate', value: 'professional' },
+      { icon: '🎨', label: 'Creative or events', desc: 'Photographer, designer, florist, events, entertainment', value: 'creative' },
+      { icon: '📦', label: 'Product-based (ecommerce)', desc: 'I sell physical or digital products online', value: 'ecommerce' },
+    ]
+  },
+  {
+    id: 'audience_age',
+    label: 'Your audience',
+    text: 'How old are most of your ideal customers?',
+    sub: 'Think about who you actually want to work with most.',
+    options: [
+      { icon: '🧑', label: 'Under 35', desc: 'Younger adults, Gen Z and younger Millennials', value: 'young' },
+      { icon: '👩', label: '35–55', desc: 'Core working-age adults, established Millennials and Gen X', value: 'mid' },
+      { icon: '🧓', label: '55+', desc: 'Older adults, Baby Boomers, retirees', value: 'older' },
+      { icon: '🌐', label: 'Mix of all ages', desc: 'My audience spans different age groups', value: 'mixed' },
+    ]
+  },
+  {
+    id: 'audience_type',
+    label: 'Who you sell to',
+    text: 'Do you mostly sell to individuals or other businesses?',
+    sub: 'This makes a big difference to which platform works best.',
+    options: [
+      { icon: '👤', label: 'Individuals (B2C)', desc: 'My customers are everyday people, not businesses', value: 'b2c' },
+      { icon: '🏢', label: 'Businesses (B2B)', desc: 'I sell to other business owners or companies', value: 'b2b' },
+      { icon: '⚖️', label: 'A mix of both', desc: 'I work with individuals and businesses', value: 'both' },
+    ]
+  },
+  {
+    id: 'time',
+    label: 'Your availability',
+    text: 'How much time can you realistically spend on social media each week?',
+    sub: 'Be honest — consistency beats volume every time.',
+    options: [
+      { icon: '⚡', label: 'Under 1 hour', desc: 'I need something simple and low-maintenance', value: 'minimal' },
+      { icon: '⏱️', label: '1–3 hours', desc: 'I can create a few posts and engage a little', value: 'moderate' },
+      { icon: '🕐', label: '3–5 hours', desc: 'I can plan, create content and respond regularly', value: 'active' },
+      { icon: '🚀', label: '5+ hours', desc: 'I want to go all-in and build a real presence', value: 'committed' },
+    ]
+  },
+  {
+    id: 'content_style',
+    label: 'Your content comfort',
+    text: 'What type of content feels most natural for you to create?',
+    sub: 'You\'ll be more consistent when you\'re doing something you enjoy.',
+    options: [
+      { icon: '✍️', label: 'Writing & sharing knowledge', desc: 'I like writing articles, tips, and opinions', value: 'writing' },
+      { icon: '📷', label: 'Photos & visuals', desc: 'I enjoy taking photos or sharing visual content', value: 'visual' },
+      { icon: '🎥', label: 'Video & reels', desc: 'I\'m comfortable on camera or creating short videos', value: 'video' },
+      { icon: '💬', label: 'Community & conversation', desc: 'I love engaging, responding, and connecting with people', value: 'community' },
+    ]
+  }
+];
+
+let currentQ = 0;
+let answers = {};
+
+function startQuiz() {
+  document.getElementById('screen-welcome').classList.remove('active');
+  document.getElementById('screen-quiz').classList.add('active');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const pct = ((currentQ + 1) / questions.length) * 100;
+
+  document.getElementById('progress-label').textContent = q.label;
+  document.getElementById('progress-count').textContent = `${currentQ + 1} of ${questions.length}`;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('btn-back').style.display = currentQ === 0 ? 'none' : 'block';
+  document.getElementById('btn-next').disabled = !answers[q.id];
+
+  const card = document.getElementById('question-card');
+  card.innerHTML = `
+    <div class="q-number">Question ${currentQ + 1}</div>
+    <div class="q-text">${q.text}</div>
+    <p class="q-sub">${q.sub}</p>
+    <div class="options">
+      ${q.options.map(opt => `
+        <button class="option-btn ${answers[q.id] === opt.value ? 'selected' : ''}" onclick="selectOption('${q.id}', '${opt.value}', this)">
+          <div class="option-icon">${opt.icon}</div>
+          <div class="option-content">
+            <div class="option-label">${opt.label}</div>
+            <div class="option-desc">${opt.desc}</div>
+          </div>
+        </button>
+      `).join('')}
+    </div>
+  `;
+}
+
+function selectOption(qId, value, el) {
+  answers[qId] = value;
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('btn-next').disabled = false;
+}
+
+function nextQuestion() {
+  if (currentQ < questions.length - 1) {
+    currentQ++;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    showResult();
+  }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) {
+    currentQ--;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+// SCORING LOGIC
+function getRecommendation() {
+  let scores = { linkedin: 0, facebook: 0, instagram: 0, tiktok: 0, youtube: 0, twitter: 0, pinterest: 0 };
+
+  const bt = answers.business_type;
+  const age = answers.audience_age;
+  const aud = answers.audience_type;
+  const t = answers.time;
+  const cs = answers.content_style;
+
+  // Business type
+  if (bt === 'professional') { scores.linkedin += 5; scores.twitter += 2; scores.youtube += 2; }
+  if (bt === 'trades') { scores.facebook += 4; scores.instagram += 2; scores.youtube += 2; }
+  if (bt === 'health') { scores.instagram += 3; scores.facebook += 2; scores.pinterest += 3; scores.youtube += 2; scores.tiktok += 2; }
+  if (bt === 'retail') { scores.instagram += 3; scores.facebook += 3; scores.pinterest += 4; scores.tiktok += 2; }
+  if (bt === 'creative') { scores.instagram += 4; scores.pinterest += 4; scores.tiktok += 2; scores.youtube += 2; }
+  if (bt === 'ecommerce') { scores.instagram += 3; scores.pinterest += 4; scores.facebook += 2; scores.tiktok += 2; }
+
+  // Audience age
+  if (age === 'young') { scores.tiktok += 4; scores.instagram += 3; scores.youtube += 2; }
+  if (age === 'mid') { scores.facebook += 2; scores.instagram += 2; scores.linkedin += 1; scores.youtube += 2; scores.pinterest += 1; }
+  if (age === 'older') { scores.facebook += 4; scores.youtube += 2; scores.pinterest += 1; }
+  if (age === 'mixed') { scores.facebook += 3; scores.instagram += 1; scores.youtube += 2; }
+
+  // B2B vs B2C
+  if (aud === 'b2b') { scores.linkedin += 5; scores.twitter += 2; }
+  if (aud === 'b2c') { scores.instagram += 2; scores.facebook += 2; scores.tiktok += 1; scores.pinterest += 1; }
+  if (aud === 'both') { scores.linkedin += 2; scores.facebook += 1; scores.instagram += 1; scores.twitter += 1; }
+
+  // Time available
+  if (t === 'minimal') { scores.linkedin += 2; scores.facebook += 1; scores.twitter += 1; scores.pinterest += 1; }
+  if (t === 'moderate') { scores.facebook += 2; scores.instagram += 1; scores.linkedin += 1; scores.pinterest += 2; }
+  if (t === 'active') { scores.instagram += 2; scores.facebook += 2; scores.linkedin += 1; scores.tiktok += 2; scores.youtube += 1; }
+  if (t === 'committed') { scores.instagram += 2; scores.tiktok += 3; scores.youtube += 3; scores.facebook += 1; }
+
+  // Content style
+  if (cs === 'writing') { scores.linkedin += 4; scores.twitter += 3; scores.facebook += 1; }
+  if (cs === 'visual') { scores.instagram += 4; scores.pinterest += 4; scores.facebook += 1; }
+  if (cs === 'video') { scores.tiktok += 4; scores.youtube += 4; scores.instagram += 2; scores.facebook += 1; }
+  if (cs === 'community') { scores.facebook += 4; scores.linkedin += 1; scores.twitter += 2; }
+
+  return scores;
+}
+
+const platformData = {
+  linkedin: {
+    emoji: '💼',
+    name: 'LinkedIn',
+    tagline: 'The professional network where authority is built and business decisions are made.'
+  },
+  facebook: {
+    emoji: '📘',
+    name: 'Facebook',
+    tagline: 'The community hub where Australians discover, share, and support local businesses.'
+  },
+  instagram: {
+    emoji: '📸',
+    name: 'Instagram',
+    tagline: 'The visual platform where brands come alive and customers fall in love with your work.'
+  },
+  tiktok: {
+    emoji: '🎵',
+    name: 'TikTok',
+    tagline: 'The short-video powerhouse that turns everyday businesses into overnight discoveries.'
+  },
+  youtube: {
+    emoji: '▶️',
+    name: 'YouTube',
+    tagline: 'The long-form video platform that builds lasting trust and becomes your searchable library.'
+  },
+  twitter: {
+    emoji: '𝕏',
+    name: 'X (Twitter)',
+    tagline: 'The real-time conversation platform for thought leaders, news, and building a voice in your industry.'
+  },
+  pinterest: {
+    emoji: '📌',
+    name: 'Pinterest',
+    tagline: 'The discovery platform where people actively search for ideas — and find businesses like yours.'
+  }
+};
+
+function buildReasons(winner) {
+  const reasons = [];
+  const bt = answers.business_type;
+  const age = answers.audience_age;
+  const aud = answers.audience_type;
+  const t = answers.time;
+  const cs = answers.content_style;
+
+  if (winner === 'linkedin') {
+    if (aud === 'b2b' || aud === 'both') reasons.push('You sell to businesses — LinkedIn is where Australian business owners spend their professional time');
+    if (bt === 'professional') reasons.push('Professional service businesses build serious credibility and referrals on LinkedIn');
+    if (cs === 'writing') reasons.push('Your preference for writing is a perfect fit — LinkedIn rewards thoughtful posts and industry insights');
+    if (t === 'minimal') reasons.push('LinkedIn doesn\'t demand daily posting — a few quality posts per week go a long way');
+    reasons.push('LinkedIn positions you as a trusted expert and keeps you top of mind with decision-makers');
+  }
+
+  if (winner === 'facebook') {
+    if (age === 'older' || age === 'mixed') reasons.push('Your audience is highly active on Facebook — it\'s still the dominant platform in regional Australia');
+    if (bt === 'trades') reasons.push('Trade businesses thrive here — word of mouth, reviews, and community groups are incredibly powerful');
+    if (cs === 'community') reasons.push('You love conversation and connection — Facebook Groups reward that energy like no other platform');
+    if (age === 'older') reasons.push('Baby Boomers and over-55s spend more time on Facebook than any other social platform');
+    reasons.push('Facebook\'s local targeting makes it ideal for regional Australian businesses finding nearby customers');
+  }
+
+  if (winner === 'instagram') {
+    if (bt === 'creative' || bt === 'health' || bt === 'retail') reasons.push('Your business is highly visual — Instagram is built for showcasing what you do beautifully');
+    if (age === 'young' || age === 'mid') reasons.push('Your target age group is among the most engaged audiences on Instagram');
+    if (cs === 'visual' || cs === 'video') reasons.push('You\'re comfortable with visual content — that\'s exactly what Instagram rewards most');
+    if (aud === 'b2c') reasons.push('Direct-to-consumer businesses find Instagram one of the most effective discovery platforms in Australia');
+    reasons.push('Instagram\'s Reels and Stories let you show the personality behind your business and build real loyalty');
+  }
+
+  if (winner === 'tiktok') {
+    if (age === 'young') reasons.push('Your audience is under 35 — TikTok is where they spend the most screen time, bar none');
+    if (cs === 'video') reasons.push('You\'re comfortable on camera — TikTok is literally built for people like you');
+    if (t === 'committed') reasons.push('With the time you\'re willing to invest, TikTok\'s consistent creators are the ones who grow fastest');
+    if (bt === 'retail' || bt === 'creative') reasons.push('Product and creative businesses are going viral on TikTok every day — authentic content wins here');
+    reasons.push('TikTok\'s algorithm is uniquely generous to new accounts — you don\'t need followers to get seen');
+  }
+
+  if (winner === 'youtube') {
+    if (cs === 'video') reasons.push('You\'re comfortable creating video — YouTube is the world\'s second largest search engine and rewards that effort long-term');
+    if (t === 'committed') reasons.push('With the time you\'re willing to put in, YouTube builds a library of content that works for you 24/7');
+    if (bt === 'professional' || bt === 'health') reasons.push('Educational and expert-led businesses build enormous trust through YouTube — viewers become loyal clients');
+    if (age === 'mid' || age === 'mixed') reasons.push('YouTube spans all age groups and remains Australia\'s most-watched video platform');
+    reasons.push('Unlike other platforms, YouTube videos have a long shelf life — content you post today can still bring in clients years later');
+  }
+
+  if (winner === 'twitter') {
+    if (aud === 'b2b') reasons.push('X (Twitter) is where industry conversations happen — it\'s a direct line to other professionals and decision-makers');
+    if (cs === 'writing') reasons.push('You love to write — X rewards sharp, opinionated commentary and thought leadership');
+    if (bt === 'professional') reasons.push('Professional service providers use X to build an industry voice and attract high-value clients');
+    if (t === 'minimal') reasons.push('Quick posts and replies can be done in minutes — X suits people who want an active presence without heavy content creation');
+    reasons.push('X lets you join real-time conversations in your industry and get noticed by the right people fast');
+  }
+
+  if (winner === 'pinterest') {
+    if (bt === 'creative' || bt === 'retail' || bt === 'ecommerce') reasons.push('Pinterest users are actively searching for products and inspiration to buy — they arrive ready to spend');
+    if (cs === 'visual') reasons.push('Your love of visual content is a perfect match — Pinterest is essentially a visual search engine');
+    if (bt === 'health') reasons.push('Health, wellness, and lifestyle businesses perform exceptionally well on Pinterest in Australia');
+    if (aud === 'b2c') reasons.push('Pinterest drives significant purchase intent — people save things they plan to buy');
+    reasons.push('Unlike other platforms, Pinterest pins keep driving traffic for months and years — your effort compounds over time');
+  }
+
+  return reasons.slice(0, 4);
+}
+
+function buildTip(winner) {
+  const tips = {
+    linkedin: `<strong>Quick win:</strong> Share a behind-the-scenes insight or a lesson from your work this week. On LinkedIn, people follow <em>people</em> — not just businesses. Your expertise and perspective are your biggest assets.`,
+    facebook: `<strong>Quick win:</strong> Set up or claim your Facebook Business Page, then find 2–3 local Facebook Groups your customers are already in and start contributing genuinely. Community trust is currency on Facebook.`,
+    instagram: `<strong>Quick win:</strong> Post 3 photos or a Reel this week showing your work or your process. You don't need to be perfect — authenticity and consistency matter far more than production value on Instagram.`,
+    tiktok: `<strong>Quick win:</strong> Film one 30–60 second video this week showing something from your day — a process, a result, or a tip. Don't overthink it. TikTok rewards raw, real content far more than polished production.`,
+    youtube: `<strong>Quick win:</strong> Record a 3–5 minute "how to" or FAQ video about something your customers always ask you. Title it as a question they'd Google. This is how YouTube becomes your best salesperson.`,
+    twitter: `<strong>Quick win:</strong> Share one honest opinion about your industry this week — something you've observed, something you disagree with, or a lesson you've learned the hard way. Opinions start conversations on X.`,
+    pinterest: `<strong>Quick win:</strong> Create a Pinterest Business account and pin 10 images of your work or products this week with descriptive titles. Think of it like Google — use words your customers would actually search for.`
+  };
+  return tips[winner];
+}
+
+function getSecondaries(winner, scores) {
+  const all = ['linkedin', 'facebook', 'instagram', 'tiktok', 'youtube', 'twitter', 'pinterest'];
+  const descs = {
+    linkedin: 'B2B networking and professional authority',
+    facebook: 'Local community and broader Australian audiences',
+    instagram: 'Visual content, brand personality, and discovery',
+    tiktok: 'Short-form video and younger audiences',
+    youtube: 'Long-form video and evergreen search traffic',
+    twitter: 'Thought leadership and real-time industry conversations',
+    pinterest: 'Visual discovery and purchase-intent audiences'
+  };
+  return all.filter(p => p !== winner)
+    .sort((a, b) => scores[b] - scores[a])
+    .slice(0, 3)
+    .map(p => ({ key: p, desc: descs[p] }));
+}
+
+function showResult() {
+  const scores = getRecommendation();
+  const winner = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+  const pd = platformData[winner];
+  const reasons = buildReasons(winner);
+  const tip = buildTip(winner);
+  const secondaries = getSecondaries(winner, scores);
+
+  const names = { linkedin: 'LinkedIn', facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', twitter: 'X (Twitter)', pinterest: 'Pinterest' };
+  const emojis = { linkedin: '💼', facebook: '📘', instagram: '📸', tiktok: '🎵', youtube: '▶️', twitter: '𝕏', pinterest: '📌' };
+
+  const resultEl = document.getElementById('screen-result');
+  resultEl.innerHTML = `
+    <div class="result-header">
+      <div class="result-eyebrow">Your best platform is</div>
+      <div class="result-platform-emoji">${pd.emoji}</div>
+      <div class="result-platform-name">${pd.name}</div>
+      <p class="result-tagline">${pd.tagline}</p>
+    </div>
+
+    <div class="result-section">
+      <div class="result-section-title">Why this platform suits you</div>
+      <ul class="why-list">
+        ${reasons.map(r => `<li>${r}</li>`).join('')}
+      </ul>
+    </div>
+
+    <div class="result-section">
+      <div class="result-section-title">Your first move</div>
+      <div class="tip-box"><p>${tip}</p></div>
+    </div>
+
+    <div class="result-section">
+      <div class="result-section-title">Worth considering later</div>
+      <div class="secondary-platforms">
+        ${secondaries.map(s => `
+          <div class="secondary-card">
+            <div class="secondary-emoji">${emojis[s.key]}</div>
+            <div class="secondary-info">
+              <div class="secondary-name">${names[s.key]}</div>
+              <div class="secondary-desc">${s.desc}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="jgc-cta">
+      <p>Want help making this happen?</p>
+      <strong>Jayde Guest Creative helps local businesses show up online with confidence.</strong>
+      <br><br>
+      <a href="https://jaydeguestcreative.com">jaydeguestcreative.com</a>
+    </div>
+
+    <button class="btn-restart" onclick="restartQuiz()">↩ Start again</button>
+  `;
+
+  document.getElementById('screen-quiz').classList.remove('active');
+  resultEl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restartQuiz() {
+  currentQ = 0;
+  answers = {};
+  document.getElementById('screen-result').classList.remove('active');
+  document.getElementById('screen-welcome').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
